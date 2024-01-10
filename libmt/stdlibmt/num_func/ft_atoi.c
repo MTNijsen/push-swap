@@ -6,17 +6,17 @@
 /*   By: mnijsen <mnijsen@student.42.fr>              +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/03 15:14:59 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/11/20 15:18:54 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/12/14 12:19:07 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../libft.h"
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
-	size_t		i;
-	int			minus_count;
-	long long	nbr;
+	size_t	i;
+	int		minus_count;
+	long 	nbr;
 
 	i = 0;
 	minus_count = 1;
@@ -35,5 +35,7 @@ int	ft_atoi(const char *nptr)
 		nbr += nptr[i] - 48;
 		i++;
 	}
+	if ((nbr == 0 && nptr[i -1] != '0'))
+		return (__LONG_MAX__);
 	return (nbr * minus_count);
 }

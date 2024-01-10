@@ -1,29 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        ::::::::            */
-/*   libmt.h                                            :+:    :+:            */
+/*   checker.h                                          :+:    :+:            */
 /*                                                     +:+                    */
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
-/*   Created: 2023/11/20 14:22:49 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/12/09 10:38:26 by mnijsen       ########   odam.nl         */
+/*   Created: 2023/12/19 16:47:07 by mnijsen       #+#    #+#                 */
+/*   Updated: 2023/12/19 16:48:23 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef LIBMT_H
-# define LIBMT_H
-# include <stdio.h>
-# include <stdlib.h>
-# include <unistd.h>
-# include <fcntl.h>
-# include <stddef.h>
-# include <string.h>
-# include <ctype.h>
-# include <stdarg.h>
-# include <signal.h>
-# include <stdbool.h> 
+#ifndef CHECKER_H
+# define CHECKER_H
 
-# include "get_next_line/get_next_line.h"
-# include "printf/ft_printf.h"
-# include "stdlibmt/libft.h"
+# include "../libmt/libmt.h"
+# include "../push_swap.h"
+
 #endif

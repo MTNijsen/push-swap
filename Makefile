@@ -1,40 +1,35 @@
-
-NAME = libmt.a
-
-STD = stdlibmt/libstdmt.a
-PRINTF = printf/libprintf.a
-GNL = get_next_line/libgnl.a
+NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror 
 
-SRCS = $(STD) $(PRINTF) $(GNL)
+LIBMT = libmt/libmt.a
+
+SRCS = push_swap.c rotate.c rrotate.c push.c swap.c helper_swap.c
+
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(SRCS)
-	ar rcT $(NAME) $^
+$(NAME): $(OBJS) $(LIBMT)
+	$(CC) $(OBJS) $(LIBMT) -o $@
 
-$(STD): 
-	(cd stdlibmt; make)
-
-$(PRINTF):
-	(cd printf; make)
-
-$(GNL):
-	(cd get_next_line; make)
+$(LIBMT):
+	(cd libmt; make)
 
 clean:
-	(cd stdlibmt; make clean)
-	(cd printf; make clean)
-	(cd get_next_line; make clean)
+	@rm -f $(OBJS)
+	(cd libmt; make clean)
+	(cd checker; make clean)
 
 fclean: clean
-	rm -f $(NAME)
-	(cd stdlibmt; make fclean)
-	(cd printf; make fclean)
-	(cd get_next_line; make fclean)
+	@rm -f $(NAME)
+	(cd libmt; make fclean)
+	(cd checker; make fclean)
 
 re: fclean all
+
+bonus: 
+	(cd checker; make)
 
 .PHONY: all clean fclean re

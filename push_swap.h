@@ -1,0 +1,48 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        ::::::::            */
+/*   push_swap.h                                        :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2023/12/09 12:46:33 by mnijsen       #+#    #+#                 */
+/*   Updated: 2024/01/10 15:53:49 by mnijsen       ########   odam.nl         */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include "libmt/libmt.h"
+
+typedef struct s_stack
+{
+	int		*content;
+	size_t	elements;
+}	t_stack;
+
+void	rotate_a(t_stack *stack);
+void	rotate_b(t_stack *stack);
+void	rotate_both(t_stack *stack_a, t_stack *stack_b);
+void	rotate_one(t_stack *stack);
+
+void	rrotate_a(t_stack *stack);
+void	rrotate_b(t_stack *stack);
+void	rrotate_both(t_stack *stack_a, t_stack *stack_b);
+void	rrotate_one(t_stack *stack);
+
+void	swap_a(t_stack *stack);
+void	swap_b(t_stack *stack);
+void	swap_both(t_stack *stack_a, t_stack *stack_b);
+void	swap_one(t_stack *stack);
+
+void	push_a(t_stack *stack_src, t_stack *stack_dest);
+void	push_b(t_stack *stack_src, t_stack *stack_dest);
+void	push_num(t_stack *stack_src, t_stack *stack_dest);
+
+void	print_stack(t_stack stack_a);
+int		fill_stack(t_stack *stack, char *args[]);
+int		is_sorted(int *array, size_t elements);
+int		check_dup(t_stack stack);
+
+#endif
