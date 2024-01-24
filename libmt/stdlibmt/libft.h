@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.42.fr>              +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/02 16:15:04 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/12/14 11:56:28 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/24 14:45:53 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,10 @@ void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 char	*ft_strndup(const char *s, size_t len);
 void	swap_pnt(void **pointer_1, void **pointer_2);
-int	 	left_rotate(int n, unsigned int amount_to_shift);
-int 	right_rotate(int n, unsigned int amount_to_shift);
+int		left_rotate(int n, unsigned int amount_to_shift);
+int		right_rotate(int n, unsigned int amount_to_shift);
 int		ft_isnums(char *str);
+int		ft_isnums_spaces(char *str);
 
 # pragma endregion functions
 

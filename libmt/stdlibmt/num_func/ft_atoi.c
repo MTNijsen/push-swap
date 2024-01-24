@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.42.fr>              +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/03 15:14:59 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/12/14 12:19:07 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/24 15:42:04 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ long	ft_atoi(const char *nptr)
 {
 	size_t	i;
 	int		minus_count;
-	long 	nbr;
+	long	nbr;
 
 	i = 0;
 	minus_count = 1;

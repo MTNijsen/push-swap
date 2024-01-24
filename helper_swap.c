@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/01/04 18:42:20 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/10 17:28:48 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/24 14:59:24 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	is_sorted(int *array, size_t elements)
 	i = 0;
 	while (i < elements -1)
 	{
-		if (array[i] < array[i +1])
+		if (array[i] > array[i +1])
 			return (0);
 		i++;
 	}

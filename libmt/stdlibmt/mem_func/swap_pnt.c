@@ -6,13 +6,13 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/09 11:19:20 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/12/09 11:24:12 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/24 15:41:48 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../libft.h"
 
-void swap_pnt(void **pointer_1, void **pointer_2)
+void	swap_pnt(void **pointer_1, void **pointer_2)
 {
 	void	*temp;
 

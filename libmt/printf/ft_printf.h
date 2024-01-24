@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/24 11:50:35 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/12/19 15:28:51 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/24 15:43:44 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,9 +36,9 @@ t_output	*ft_printf_freeoutput(t_output *output);
 t_output	*ft_printf_charappend(t_output *output, char const c);
 int			ft_fprintf(const int fd, const char *str, ...);
 t_output	*assemble_output(const char *str,
-			va_list args, t_output *output, void **flag_table);
-t_output	*add_flag(const char str, va_list args, 
-			t_output *output, void **flag_table);
+				va_list args, t_output *output, void **flag_table);
+t_output	*add_flag(const char str, va_list args,
+				t_output *output, void **flag_table);
 void		init_flag_table(void **flag_table);
 
 t_output	*ft_printf_sign_flag(t_output *output, va_list args);

@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/19 16:46:42 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/10 18:01:00 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/24 15:44:10 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	arg_to_func(char *arg, t_stack *stack_a, t_stack *stack_b)
 	else if (!ft_strncmp(arg, "ra\n", 4))
 		return (rotate_one(stack_a), 1);
 	else if (!ft_strncmp(arg, "rb\n", 4))
-		return (rotate_one(stack_b), 1);	
+		return (rotate_one(stack_b), 1);
 	else if (!ft_strncmp(arg, "rr\n", 4))
 		return (rotate_one(stack_a), rotate_one(stack_b), 1);
 	else if (!ft_strncmp(arg, "rra\n", 5))
