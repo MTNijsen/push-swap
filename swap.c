@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/09 12:45:23 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/10 15:54:47 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/25 19:23:09 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	swap_one(t_stack *stack)
 {
-	int	tmp;
+	long	tmp;
 
 	if (!stack || stack->elements < 1)
 		return ;

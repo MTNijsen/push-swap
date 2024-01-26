@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/09 12:45:19 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/10 15:54:22 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/25 19:22:51 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 void	rotate_one(t_stack *stack)
 {
-	int		tmp;
-	size_t	i;
+	long			tmp;
+	unsigned long	i;
 
 	if (!stack || stack->elements < 1)
 		return ;

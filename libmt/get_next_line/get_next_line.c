@@ -6,18 +6,18 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/01 22:01:37 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/11/20 15:14:35 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/26 19:13:11 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char		*read_valid_line(char *hold[], int fd, \
-				char buffer[], ssize_t bytes_read);
-static int		read_further(char *hold[], int fd, \
-				char buffer[], ssize_t bytes_read);
-static ssize_t	read_larger(int fd, char *buffer);
-static char		*ft_strappend(char const *s1, char const *s2);
+char	*read_valid_line(char *hold[], int fd, \
+			char buffer[], ssize_t bytes_read);
+int		read_further(char *hold[], int fd, \
+			char buffer[], ssize_t bytes_read);
+ssize_t	read_larger(int fd, char *buffer);
+char	*ft_strappend(char const *s1, char const *s2);
 
 char	*get_next_line(int fd)
 {
@@ -47,7 +47,7 @@ char	*get_next_line(int fd)
 	return (output);
 }
 
-static char	*read_valid_line(char *hold[], int fd, \
+char	*read_valid_line(char *hold[], int fd, \
 		char buffer[], ssize_t bytes_read)
 {
 	char	*output;
@@ -57,10 +57,10 @@ static char	*read_valid_line(char *hold[], int fd, \
 	output_len = read_further(hold, fd, buffer, bytes_read);
 	if (output_len == -1)
 		return (NULL);
-	output = ft_substr(hold[fd], 0, output_len);
+	output = gnl_substr(hold[fd], 0, output_len);
 	if (output && ft_strchr(output, '\n') != NULL)
 	{
-		temp = ft_substr(hold[fd], output_len, 0);
+		temp = gnl_substr(hold[fd], output_len, 0);
 		if (hold[fd])
 			free (hold[fd]);
 		hold[fd] = temp;
@@ -76,7 +76,7 @@ static char	*read_valid_line(char *hold[], int fd, \
 	return (output);
 }
 
-static int	read_further(char *hold[], int fd, \
+int	read_further(char *hold[], int fd, \
 			char buffer[], ssize_t bytes_read)
 {
 	int		output_len;
@@ -106,7 +106,7 @@ static int	read_further(char *hold[], int fd, \
 	return (output_len);
 }
 
-static ssize_t	read_larger(int fd, char buffer[])
+ssize_t	read_larger(int fd, char buffer[])
 {
 	ssize_t	bytes_read;
 	size_t	i;
@@ -121,7 +121,7 @@ static ssize_t	read_larger(int fd, char buffer[])
 	else
 	{
 		ft_bzero(buffer, HOLD_SIZE);
-		while (i + BUFFER_SIZE <= HOLD_SIZE && !ft_strchr(buffer, '\n')
+		while (i + BUFFER_SIZE < HOLD_SIZE && !ft_strchr(buffer, '\n')
 			&& bytes_read > 0)
 		{
 			bytes_read = read(fd, &buffer[i], BUFFER_SIZE);
@@ -131,7 +131,7 @@ static ssize_t	read_larger(int fd, char buffer[])
 	return (bytes_read);
 }
 
-static char	*ft_strappend(char const *s1, char const *s2)
+char	*ft_strappend(char const *s1, char const *s2)
 {
 	char	*str;
 	size_t	i;
@@ -164,6 +164,7 @@ static char	*ft_strappend(char const *s1, char const *s2)
 // 	int fd = open("test1", O_RDONLY);
 
 // 	char *line;
+// 	int i = 0;
 // 	line = get_next_line(fd);
 
 // 	while (line)

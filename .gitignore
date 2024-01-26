@@ -1,0 +1,6 @@
+*.a
+*.o
+test*
+checker_linux
+.vscode
+notes.txt

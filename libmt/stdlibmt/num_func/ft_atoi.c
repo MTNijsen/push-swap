@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.42.fr>              +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/03 15:14:59 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/24 15:42:04 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/26 17:40:13 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,6 @@ long	ft_atoi(const char *nptr)
 		i++;
 	}
 	if ((nbr == 0 && nptr[i -1] != '0'))
-		return (__LONG_MAX__);
+		return (LONG_MAX);
 	return (nbr * minus_count);
 }

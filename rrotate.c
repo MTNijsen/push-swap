@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/09 12:45:26 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/10 15:54:36 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/26 14:09:03 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,16 @@
 
 void	rrotate_one(t_stack *stack)
 {
-	int		tmp;
-	size_t	i;
+	long			tmp;
+	unsigned long	i;
 
 	if (!stack || stack->elements < 1)
 		return ;
 	i = stack->elements;
-	tmp = stack->content[stack->elements];
-	while (i > 0)
+	tmp = stack->content[stack->elements -1];
+	while (--i > 0)
 	{
 		stack->content[i] = stack->content[i - 1];
-		i--;
 	}
 	stack->content[i] = tmp;
 }

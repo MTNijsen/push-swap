@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.42.fr>              +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/02 16:15:04 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/24 14:45:53 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/25 19:57:38 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,8 @@ int		left_rotate(int n, unsigned int amount_to_shift);
 int		right_rotate(int n, unsigned int amount_to_shift);
 int		ft_isnums(char *str);
 int		ft_isnums_spaces(char *str);
+int		ft_conspace(char *str);
+
 
 # pragma endregion functions
 

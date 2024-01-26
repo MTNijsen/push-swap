@@ -6,39 +6,51 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/28 12:52:07 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/24 15:41:04 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/26 17:49:12 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libmt/libmt.h"
 #include "push_swap.h"
 
-void	push_swap(t_stack *stack_a)
+void	radix(t_stack *stack_a, t_stack *stack_b)
 {
-	const size_t	nums_to_check = stack_a->elements;
+	size_t			nums_to_check;
 	int				bit_mask;
-	size_t			nums_checked;
-	t_stack			stack_b;
 
-	stack_b.content = ft_calloc(stack_a->elements, sizeof(int));
-	if (!stack_b.content)
-		return ;
-	stack_b.elements = 0;
 	bit_mask = 0x01;
 	while (bit_mask && !is_sorted(stack_a->content, stack_a->elements))
 	{
-		nums_checked = __SIZE_MAX__;
-		while (++nums_checked < nums_to_check)
+		nums_to_check = stack_a->elements;
+		while (nums_to_check-- > 0)
 		{
+			if (is_sorted(stack_a->content, stack_a->elements) && stack_b->elements == 0)
+				break ;
 			if (!(stack_a->content[0] & bit_mask))
-				push_b(stack_a, &stack_b);
+				push_b(stack_a, stack_b);
 			else
 				rotate_a(stack_a);
 		}
-		while (stack_b.elements > 0)
-			push_a(&stack_b, stack_a);
+		while (stack_b->elements > 0)
+			push_a(stack_b, stack_a);
 		bit_mask <<= 1;
 	}
+}
+
+void	push_swap(t_stack *stack_a)
+{
+	t_stack			stack_b;
+
+	if (is_sorted(stack_a->content, stack_a->elements))
+		return ;
+	stack_b.content = (long *)ft_calloc(stack_a->elements, sizeof(long));
+	if (!stack_b.content)
+		return ;
+	stack_b.elements = 0;
+	if (stack_a->elements > 10)
+		radix(stack_a, &stack_b);
+	else
+		sort_five(stack_a, &stack_b);
 	free(stack_b.content);
 }
 
@@ -47,10 +59,10 @@ int	normalize(t_stack *stack)
 	size_t	i;
 	size_t	i2;
 	size_t	j;
-	int		*temp_array;
+	long	*temp_array;
 
 	i2 = 0;
-	temp_array = (int *)ft_calloc(stack->elements, sizeof(int));
+	temp_array = (long *)ft_calloc(stack->elements, sizeof(long));
 	if (!temp_array)
 		return (1);
 	while (i2 < stack->elements)
@@ -71,65 +83,27 @@ int	normalize(t_stack *stack)
 	return (0);
 }
 
-int	str_to_stack(t_stack *stack, char *str)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	j = 0;
-	stack->elements = 0;
-	stack->content = (int *)malloc((ft_strlen(str) / 2 + 1) * sizeof(int));
-	if (!ft_isnums_spaces(str))
-		return (1);
-	while (str[i] && ft_atoi(&str[i]) != LONG_MAX)
-	{
-		stack->content[j++] = ft_atoi(&str[i]);
-		stack->elements++;
-		while (str[i] != ' ' && str[i] != '\0')
-			++i;
-		++i;
-	}
-	if (!check_dup(*stack))
-		return (1);
-	return (0);
-}
-
 int	main(int argc, char *argv[])
 {
 	t_stack	stack_a;
 
-	if (argc > 2)
-	{
-		stack_a.content = ft_calloc(argc -1, sizeof(int));
-		if (!stack_a.content)
-			return (0);
-		stack_a.elements = argc -1;
-		if (!fill_stack(&stack_a, argv) && !normalize(&stack_a))
-			push_swap(&stack_a);
-		else
-			ft_fprintf(2, "error\n");
-	}
-	else if (argc == 2)
+	stack_a.content = NULL;
+	stack_a.elements = 0;
+	if (argc == 1)
+		return (0);
+	if (ft_conspace(argv[1]))
 	{
 		if (!str_to_stack(&stack_a, argv[1]) && !normalize(&stack_a))
 			push_swap(&stack_a);
 		else
 			ft_fprintf(2, "error\n");
 	}
+	else if (!fill_stack(&stack_a, &argv[1], argc) && !normalize(&stack_a))
+		push_swap(&stack_a);
 	else
 		ft_fprintf(2, "error\n");
-	return (free(stack_a.content), 0);
+	free(stack_a.content);
+	return (0);
 }
 
 //incase a stack needs to be printed for testing
-// void print_stack(t_stack stack_a) 
-// {
-// 	size_t i = 0;
-// 	ft_printf("stack = ");
-// 	while (i < stack_a.elements)
-// 	{
-// 		ft_printf("%d ", stack_a.content[i++]);
-// 	}
-// 	ft_printf("\n");
-// }

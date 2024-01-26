@@ -6,6 +6,7 @@ CFLAGS = -Wall -Wextra -Werror
 LIBMT = ../libmt/libmt.a
 
 SRCS = checker.c ../rotate.c ../rrotate.c ../push.c ../swap.c ../helper_swap.c
+SRCS_BONUS = 
 
 OBJS = $(SRCS:.c=.o)
 

@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/01/04 18:42:20 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/24 14:59:24 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/26 17:46:22 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	check_dup(t_stack stack)
 {
-	size_t	i;
-	size_t	j;
+	unsigned long	i;
+	unsigned long	j;
 
 	i = 0;
 	while (i < stack.elements)
@@ -34,9 +34,9 @@ int	check_dup(t_stack stack)
 	return (1);
 }
 
-int	is_sorted(int *array, size_t elements)
+int	is_sorted(long *array, unsigned long elements)
 {
-	size_t	i;
+	unsigned long	i;
 
 	i = 0;
 	while (i < elements -1)
@@ -48,18 +48,65 @@ int	is_sorted(int *array, size_t elements)
 	return (1);
 }
 
-int	fill_stack(t_stack *stack, char *args[])
+int	fill_stack(t_stack *stack, char *args[], int argc)
+{
+	unsigned long	i;
+
+	stack->content = (long *)ft_calloc(argc -1, sizeof(long));
+	stack->elements = argc -1;
+	if (!stack->content)
+		return (1);
+	i = -1;
+	while (++i < (unsigned long)argc -1)
+	{
+		if (ft_isnums(args[i]))
+			stack->content[i] = ft_atoi(args[i]);
+		else
+			return (1);
+	}
+	if (!check_dup(*stack))
+		return (1);
+	return (0);
+}
+
+void	print_stack(t_stack stack_a)
 {
 	size_t	i;
 
 	i = 0;
-	while (args[++i])
+	printf("stack = ");
+	while (i < stack_a.elements)
 	{
-		if (ft_isnums(args[i]))
-			stack->content[i - 1] = ft_atoi(args[i]);
-		else
-			return (1);
+		printf("%ld ", stack_a.content[i++]);
 	}
+	printf("\n");
+}
+
+int	str_to_stack(t_stack *stack, char *str)
+{
+	unsigned int	i;
+	unsigned int	j;
+	char			**tmp_2;
+
+	i = -1;
+	j = -1;
+	stack->elements = 0;
+	tmp_2 = ft_split(str, ' ');
+	while (tmp_2[++i] != NULL)
+		;
+	stack->content = (long *)ft_calloc(i, sizeof(long));
+	if (!stack->content)
+		return (1);
+	i = -1;
+	while (tmp_2[++i] != NULL)
+	{
+		stack->content[++j] = ft_atoi(tmp_2[i]);
+		++stack->elements;
+		free(tmp_2[i]);
+		if (stack->content[j] == LONG_MAX)
+			return (free(tmp_2), 1);
+	}
+	free(tmp_2);
 	if (!check_dup(*stack))
 		return (1);
 	return (0);
