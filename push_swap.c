@@ -6,11 +6,10 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/28 12:52:07 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 17:49:12 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 17:19:27 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libmt/libmt.h"
 #include "push_swap.h"
 
 void	radix(t_stack *stack_a, t_stack *stack_b)
@@ -24,7 +23,8 @@ void	radix(t_stack *stack_a, t_stack *stack_b)
 		nums_to_check = stack_a->elements;
 		while (nums_to_check-- > 0)
 		{
-			if (is_sorted(stack_a->content, stack_a->elements) && stack_b->elements == 0)
+			if (is_sorted(stack_a->content, stack_a->elements) \
+				&& stack_b->elements == 0)
 				break ;
 			if (!(stack_a->content[0] & bit_mask))
 				push_b(stack_a, stack_b);
@@ -96,14 +96,12 @@ int	main(int argc, char *argv[])
 		if (!str_to_stack(&stack_a, argv[1]) && !normalize(&stack_a))
 			push_swap(&stack_a);
 		else
-			ft_fprintf(2, "error\n");
+			write(2, "error\n", 6);
 	}
 	else if (!fill_stack(&stack_a, &argv[1], argc) && !normalize(&stack_a))
 		push_swap(&stack_a);
 	else
-		ft_fprintf(2, "error\n");
+		write(2, "error\n", 6);
 	free(stack_a.content);
 	return (0);
 }
-
-//incase a stack needs to be printed for testing

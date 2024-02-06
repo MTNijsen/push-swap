@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/09 12:46:33 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 16:58:18 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 14:53:28 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,7 @@ int		check_dup(t_stack stack);
 void	print_stack(t_stack stack_a);
 int		str_to_stack(t_stack *stack, char *str);
 
-void sort_three(t_stack *stack_a);
-void sort_five(t_stack *stack_a, t_stack *stack_b);
-
+void	sort_three(t_stack *stack_a);
+void	sort_five(t_stack *stack_a, t_stack *stack_b);
 
 #endif

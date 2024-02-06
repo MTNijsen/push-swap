@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/01/04 18:42:20 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 17:46:22 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 16:05:47 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,28 +85,26 @@ void	print_stack(t_stack stack_a)
 int	str_to_stack(t_stack *stack, char *str)
 {
 	unsigned int	i;
-	unsigned int	j;
 	char			**tmp_2;
 
 	i = -1;
-	j = -1;
 	stack->elements = 0;
 	tmp_2 = ft_split(str, ' ');
+	if (!tmp_2)
+		return (1);
 	while (tmp_2[++i] != NULL)
-		;
+		if (ft_atoi(tmp_2[i]) == LONG_MAX)
+			return (free_2d((void **)tmp_2), 1);
 	stack->content = (long *)ft_calloc(i, sizeof(long));
 	if (!stack->content)
-		return (1);
+		return (free_2d((void **)tmp_2), 1);
 	i = -1;
 	while (tmp_2[++i] != NULL)
 	{
-		stack->content[++j] = ft_atoi(tmp_2[i]);
+		stack->content[i] = ft_atoi(tmp_2[i]);
 		++stack->elements;
-		free(tmp_2[i]);
-		if (stack->content[j] == LONG_MAX)
-			return (free(tmp_2), 1);
 	}
-	free(tmp_2);
+	free_2d((void **)tmp_2);
 	if (!check_dup(*stack))
 		return (1);
 	return (0);

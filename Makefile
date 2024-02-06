@@ -2,7 +2,7 @@ NAME = push_swap
 NAME_BONUS = checker
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror 
+CFLAGS = -Wall -Wextra 
 
 LIBMT = libmt/libmt.a
 
@@ -12,7 +12,7 @@ SRCS_BONUS = src_bns/checker.c rotate.c rrotate.c push.c swap.c helper_swap.c
 OBJS = $(SRCS:.c=.o)
 OBJS_BONUS = $(SRCS_BONUS:.c=.o)
 
-all: $(NAME)
+all: $(NAME) $(BONUS)
 
 $(NAME): $(OBJS) $(LIBMT)
 	$(CC) $(OBJS) $(LIBMT) -o $@

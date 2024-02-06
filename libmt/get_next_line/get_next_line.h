@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/16 15:40:20 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 19:15:01 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 17:06:55 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,12 @@
 # include "../libmt.h"
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE	1024
+#  define BUFFER_SIZE	1
 # endif
-
-# define HOLD_SIZE	512
 
 char	*get_next_line(int fd);
 
 char	*gnl_substr(char const *s, unsigned int start, size_t len);
+void	free_hold(char *hold[]);
 
 #endif

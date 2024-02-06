@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/12/09 12:45:07 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 14:01:23 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 17:16:44 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,13 @@
 
 void	push_a(t_stack *stack_src, t_stack *stack_dest)
 {
-	ft_printf("pa\n");
+	write(1, "pa\n", 3);
 	push_num(stack_src, stack_dest);
 }
 
 void	push_b(t_stack *stack_src, t_stack *stack_dest)
 {
-	ft_printf("pb\n");
+	write(1, "pb\n", 3);
 	push_num(stack_src, stack_dest);
 }
 

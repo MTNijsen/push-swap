@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/01 22:02:27 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 19:12:41 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 17:05:03 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,17 @@ char	*gnl_substr(char const *s, unsigned int start, size_t len)
 		j++;
 	}
 	return (substr);
+}
+
+void	free_hold(char *hold[])
+{
+	int	i;
+
+	i = -1;
+	while (++i < 1024)
+	{
+		if (hold[i])
+			free(hold[i]);
+		hold[i] = NULL;
+	}
 }

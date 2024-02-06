@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/01 22:01:37 by mnijsen       #+#    #+#                 */
-/*   Updated: 2024/01/26 19:13:11 by mnijsen       ########   odam.nl         */
+/*   Updated: 2024/01/30 17:10:06 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ char	*read_valid_line(char *hold[], int fd, \
 int		read_further(char *hold[], int fd, \
 			char buffer[], ssize_t bytes_read);
 ssize_t	read_larger(int fd, char *buffer);
-char	*ft_strappend(char const *s1, char const *s2);
+char	*ft_strappend(char *s1, char *s2);
 
 char	*get_next_line(int fd)
 {
@@ -25,14 +25,13 @@ char	*get_next_line(int fd)
 	char				*output;
 	char				*buffer;
 
+	if (fd == -1)
+		free_hold(hold);
 	if (fd < 0 || BUFFER_SIZE <= 0 || fd > 1024)
 		return (NULL);
 	if (read(fd, 0, 0) < 0)
 		return (ft_bzero(hold[fd], 1), NULL);
-	if (BUFFER_SIZE > HOLD_SIZE)
-		buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
-	else
-		buffer = ft_calloc(HOLD_SIZE + 1, sizeof(char));
+	buffer = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
 	if (!buffer)
 	{
 		if (hold[fd])
@@ -80,23 +79,17 @@ int	read_further(char *hold[], int fd, \
 			char buffer[], ssize_t bytes_read)
 {
 	int		output_len;
-	char	*temp;
 
 	output_len = -1;
 	while (output_len < 0)
 	{
-		bytes_read = read_larger(fd, buffer);
+		ft_bzero(buffer, BUFFER_SIZE);
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0)
 			return (-1);
-		temp = ft_strappend(hold[fd], buffer);
-		if (hold[fd])
-		{
-			free(hold[fd]);
-			hold[fd] = NULL;
-		}
-		if (temp == NULL)
+		hold[fd] = ft_strappend(hold[fd], buffer);
+		if (hold[fd] == NULL)
 			return (-1);
-		hold[fd] = temp;
 		if (ft_strchr(hold[fd], '\n') != NULL)
 			output_len = (size_t)ft_strchr(hold[fd],
 					'\n') - (size_t)hold[fd] + 1;
@@ -106,32 +99,7 @@ int	read_further(char *hold[], int fd, \
 	return (output_len);
 }
 
-ssize_t	read_larger(int fd, char buffer[])
-{
-	ssize_t	bytes_read;
-	size_t	i;
-
-	i = 0;
-	bytes_read = 1;
-	if (BUFFER_SIZE > HOLD_SIZE)
-	{
-		ft_bzero(buffer, BUFFER_SIZE);
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
-	}
-	else
-	{
-		ft_bzero(buffer, HOLD_SIZE);
-		while (i + BUFFER_SIZE < HOLD_SIZE && !ft_strchr(buffer, '\n')
-			&& bytes_read > 0)
-		{
-			bytes_read = read(fd, &buffer[i], BUFFER_SIZE);
-			i += BUFFER_SIZE;
-		}
-	}
-	return (bytes_read);
-}
-
-char	*ft_strappend(char const *s1, char const *s2)
+char	*ft_strappend(char *s1, char *s2)
 {
 	char	*str;
 	size_t	i;
@@ -144,10 +112,10 @@ char	*ft_strappend(char const *s1, char const *s2)
 	while (s2 && s2[j++])
 		;
 	if (i == 0 && j == 0)
-		return (NULL);
+		return (free(s1), NULL);
 	str = (char *)ft_calloc(i + j + 1, sizeof(char));
 	if (str == NULL)
-		return (NULL);
+		return (free(s1), NULL);
 	i = 0;
 	j = 0;
 	while (s1 && s1[i])
@@ -157,7 +125,7 @@ char	*ft_strappend(char const *s1, char const *s2)
 	}
 	while (s2 && s2[j])
 		str[i++] = s2[j++];
-	return (str);
+	return (free(s1), str);
 }
 // int main()
 // {
